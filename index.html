@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maillots Factory | Boutique officielle</title>
+  
+  <!-- Snipcart CSS (thème de base personnalisable plus tard) -->
+  <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.3.1/default/snipcart.css" />
+  
+  <style>
+    /* --- Reset & Base --- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0a0a0a;
+      color: #f1f1f1;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* --- Header --- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2rem;
+      background: #111;
+      border-bottom: 1px solid #222;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cart-button {
+      background: #f97316;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      transition: background 0.3s;
+    }
+    .cart-button:hover { background: #fb923c; }
+    .cart-count {
+      background: #000;
+      color: #f97316;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    /* --- Hero --- */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      background: radial-gradient(circle at center, #1a1a1a, #0a0a0a);
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: #aaa;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* --- Product Grid --- */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #222;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px rgba(249, 115, 22, 0.15);
+    }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #1e1e1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #333;
+    }
+    .product-info {
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .product-desc {
+      color: #999;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f97316;
+      margin-bottom: 1rem;
+    }
+    .buy-button {
+      background: transparent;
+      border: 2px solid #f97316;
+      color: #f97316;
+      padding: 0.7rem 1rem;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      margin-top: auto;
+    }
+    .buy-button:hover {
+      background: #f97316;
+      color: #000;
+    }
+
+    /* --- Footer --- */
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: #555;
+      font-size: 0.85rem;
+      border-top: 1px solid #222;
+      margin-top: 2rem;
+    }
+
+    /* Snipcart custom styles overrides (optionnel) */
+    .snipcart-modal__container { z-index: 9999; }
+  </style>
+</head>
+<body>
+  <!-- Header avec accès au panier -->
+  <header class="header">
+    <div class="logo">MAILLOTS FACTORY</div>
+    <button class="cart-button snipcart-checkout">
+      🛒 Panier <span class="cart-count snipcart-items-count">0</span>
+    </button>
+  </header>
+
+  <!-- Zone héro -->
+  <section class="hero">
+    <h1>Des maillots qui déchirent</h1>
+    <p>Qualité pro, style street. Livraison rapide, paiement 100% sécurisé. Comme une grande enseigne, en mieux.</p>
+  </section>
+
+  <!-- Grille des produits -->
+  <main class="products" id="products-container">
+    <!-- Produit 1 -->
+    <article class="product-card">
+      <div class="product-img">👕</div>
+      <div class="product-info">
+        <h2 class="product-name">Maillot Drip - Édition Limitée</h2>
+        <p class="product-desc">Tissu respirant, coupe athlétique. Noir/Orange fluo.</p>
+        <div class="product-price">49,99 €</div>
+        <button class="buy-button snipcart-add-item"
+          data-item-id="maillot-drip-black"
+          data-item-price="49.99"
+          data-item-url="/"
+          data-item-description="Maillot Drip - Édition Limitée. Tissu respirant."
+          data-item-image="https://placehold.co/400x400/1a1a1a/f97316?text=Drip"
+          data-item-name="Maillot Drip - Édition Limitée">
+          Ajouter au panier
+        </button>
+      </div>
+    </article>
+
+    <!-- Produit 2 -->
+    <article class="product-card">
+      <div class="product-img">🏀</div>
+      <div class="product-info">
+        <h2 class="product-name">Maillot Street Hoops</h2>
+        <p class="product-desc">Style basketball urbain, confort max. Bleu/Blanc.</p>
+        <div class="product-price">39,99 €</div>
+        <button class="buy-button snipcart-add-item"
+          data-item-id="maillot-hoops-blue"
+          data-item-price="39.99"
+          data-item-url="/"
+          data-item-description="Maillot Street Hoops - Basketball urbain."
+          data-item-image="https://placehold.co/400x400/1a1a1a/3b82f6?text=Hoops"
+          data-item-name="Maillot Street Hoops">
+          Ajouter au panier
+        </button>
+      </div>
+    </article>
+
+    <!-- Produit 3 -->
+    <article class="product-card">
+      <div class="product-img">⚽</div>
+      <div class="product-info">
+        <h2 class="product-name">Maillot Vapor Club</h2>
+        <p class="product-desc">Inspiré des terrains, léger et rapide. Vert fluo.</p>
+        <div class="product-price">44,99 €</div>
+        <button class="buy-button snipcart-add-item"
+          data-item-id="maillot-vapor-green"
+          data-item-price="44.99"
+          data-item-url="/"
+          data-item-description="Maillot Vapor Club - Performance soccer."
+          data-item-image="https://placehold.co/400x400/1a1a1a/22c55e?text=Vapor"
+          data-item-name="Maillot Vapor Club">
+          Ajouter au panier
+        </button>
+      </div>
+    </article>
+
+    <!-- Produit 4 -->
+    <article class="product-card">
+      <div class="product-img">🏃</div>
+      <div class="product-info">
+        <h2 class="product-name">Maillot Run Swift</h2>
+        <p class="product-desc">Coupe slim, matière anti-transpiration. Noir/Rouge.</p>
+        <div class="product-price">34,99 €</div>
+        <button class="buy-button snipcart-add-item"
+          data-item-id="maillot-run-swift"
+          data-item-price="34.99"
+          data-item-url="/"
+          data-item-description="Maillot Run Swift - Running & training."
+          data-item-image="https://placehold.co/400x400/1a1a1a/ef4444?text=Swift"
+          data-item-name="Maillot Run Swift">
+          Ajouter au panier
+        </button>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    © 2026 Maillots Factory - Paiement sécurisé via Snipcart. Hébergé fièrement sur GitHub Pages.
+  </footer>
+
+  <!-- Snipcart v3 JS + config -->
+  <script src="https://cdn.snipcart.com/themes/v3.3.1/default/snipcart.js"></script>
+  <div id="snipcart" data-api-key="VOTRE_CLE_API_PUBLIQUE_SNIPCART" hidden></div>
+  
+  <script>
+    // Met à jour le compteur du panier automatiquement
+    document.addEventListener('snipcart.ready', () => {
+      Snipcart.events.on('cart.updated', (cart) => {
+        const countElements = document.querySelectorAll('.snipcart-items-count');
+        countElements.forEach(el => {
+          el.textContent = cart.items.count;
+        });
+      });
+    });
+  </script>
+</body>
+  </html>
